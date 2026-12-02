@@ -66,6 +66,23 @@ private fun JSONObject.torrentLong(vararg names:String):Long=names.firstNotNullO
 private fun JSONObject.torrentText(vararg names:String)=names.firstNotNullOfOrNull{key->if(isNull(key))null else optString(key).takeIf{it.isNotBlank()&&it!="null"}}.orEmpty()
 private fun JSONObject.torrentTags(key:String):List<String>{val a=optJSONArray(key)?:return emptyList();return (0 until a.length()).mapNotNull{if(a.isNull(it))null else a.optString(it).takeIf{it.isNotBlank()}}}
 object TorrentApi {
+    fun upload(c:Connection,bytes:ByteArray):JSONObject {
+        require(bytes.size in 1..8*1024*1024){"Торрент-файл должен быть не больше 8 МБ"}
+        val boundary="neontorr-"+UUID.randomUUID()
+        val http=URL(c.host+"/torrent/upload").openConnection() as HttpURLConnection
+        try {
+            http.requestMethod="POST";http.doOutput=true;http.connectTimeout=5000;http.readTimeout=30000
+            c.torr().headers().forEach(http::setRequestProperty)
+            http.setRequestProperty("Content-Type","multipart/form-data; boundary=$boundary")
+            http.outputStream.use{out->
+                out.write("--$boundary\r\nContent-Disposition: form-data; name=\"save\"\r\n\r\ntrue\r\n--$boundary\r\nContent-Disposition: form-data; name=\"file\"; filename=\"video.torrent\"\r\nContent-Type: application/x-bittorrent\r\n\r\n".toByteArray())
+                out.write(bytes);out.write("\r\n--$boundary--\r\n".toByteArray())
+            }
+            check(http.responseCode in 200..299){"TorrServer не принял файл: HTTP ${http.responseCode}"}
+            return JSONObject(http.inputStream.use{Sources.readText(it,1024*1024)})
+        }finally{http.disconnect()}
+    }
+
     fun search(base: String, key: String, query: String, jackett: Boolean): List<TorrentHit> {
         require(query.trim().length>=2) { "Введи хотя бы два символа" }
         val endpoint = if(jackett) "/api/v2.0/indexers/all/results?query=" else "/api/v1.0/torrents?search="

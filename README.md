@@ -4,11 +4,11 @@
 
 Полная версия Android-плеера на libmpv. В этом же репозитории сохранена финальная Neon Lite 0.6.0.
 
-**[Скачать 0.3.8](https://github.com/jeronimo701/NeonPlayer-Android/releases/tag/v0.3.8) · [Последний релиз](https://github.com/jeronimo701/NeonPlayer-Android/releases/latest) · [Что изменилось](CHANGELOG.md) · [Все проекты](https://jeronimo701.github.io/)**
+**[Скачать 0.7.6](https://github.com/jeronimo701/NeonPlayer-Android/releases/tag/v0.7.6) · [Последний релиз](https://github.com/jeronimo701/NeonPlayer-Android/releases/latest) · [Что изменилось](CHANGELOG.md) · [Все проекты](https://jeronimo701.github.io/)**
 
 | Требования | Версия | Пакет |
 |---|---|---|
-| Android 9+ (см. ограничения) | 0.3.8 · debug APK | `app.neon.player` |
+| Android 9+ (см. ограничения) | 0.7.6 · debug APK | `app.neon.player` |
 
 ## Что умеет
 
@@ -20,12 +20,14 @@
 
 **Lite остаётся доступной.** Отдельная лёгкая версия на системном MediaPlayer — 0.6.0. Её дальнейшее развитие завершено.
 
-## Что нового
+## Что нового в 0.7.6
 
-- Исправлено чтение количества сидов и пиров из Native API JacRed.
-- Размеры больше 2 ГБ, даты, качество и другие доступные поля показываются корректно; неизвестные значения обозначаются «—», настоящий ноль остаётся нулём.
-- Фильтрация и сортировка работают со всем полученным набором, а не только с видимыми строками. На экране показываются первые 500 из максимум 2000 полученных записей.
-- Ссылки Кинопоиска и запросы по KP ID обрабатываются единообразно. Ошибка сервера не превращается в пустую выдачу.
+- Теперь у каждой серии есть отдельные кнопки «Смотреть» и «Открыть в…»: запуск внутри Neon и передача видеопотока другому плееру разделены.
+- Поиск запоминает последние 50 запросов на устройстве. Запрос можно повторить, изменить долгим нажатием, удалить отдельно или очистить историю целиком.
+- Добавлена заметная рамка фокуса пульта; исправлено нажатие на тело карточки, когда рядом есть кнопки.
+- Улучшены ожидание метаданных и предзагрузка; учитывается отключённый буфер внешнего сервера. Повторяющиеся восстанавливаемые сообщения декодера больше не заполняют экран ошибками.
+- Кнопка запуска внешнего TorrServe открывает установленное приложение, ожидает локальный API и возвращает в Neon. Встроенного сервера в обычном Neon нет.
+- Добавлена передача magnet и .torrent из поиска и библиотеки через системный выбор приложений.
 
 ## Установка
 
@@ -33,9 +35,9 @@
 
 | Файл | Скачать |
 |---|---|
-| `Neon-Player-0.3.8-arm64-v8a.apk` | [APK](https://github.com/jeronimo701/NeonPlayer-Android/releases/download/v0.3.8/Neon-Player-0.3.8-arm64-v8a.apk) |
-| `Neon-Player-0.3.8-armeabi-v7a.apk` | [APK](https://github.com/jeronimo701/NeonPlayer-Android/releases/download/v0.3.8/Neon-Player-0.3.8-armeabi-v7a.apk) |
-| `Neon-Player-0.3.8-x86_64.apk` | [APK](https://github.com/jeronimo701/NeonPlayer-Android/releases/download/v0.3.8/Neon-Player-0.3.8-x86_64.apk) |
+| `Neon-Player-0.7.6-arm64-v8a.apk` | [APK](https://github.com/jeronimo701/NeonPlayer-Android/releases/download/v0.7.6/Neon-Player-0.7.6-arm64-v8a.apk) |
+| `Neon-Player-0.7.6-armeabi-v7a.apk` | [APK](https://github.com/jeronimo701/NeonPlayer-Android/releases/download/v0.7.6/Neon-Player-0.7.6-armeabi-v7a.apk) |
+| `Neon-Player-0.7.6-x86_64.apk` | [APK](https://github.com/jeronimo701/NeonPlayer-Android/releases/download/v0.7.6/Neon-Player-0.7.6-x86_64.apk) |
 
 Сборки подписаны отладочным сертификатом. Для обновления поверх прежней установки подпись должна совпадать. Контрольные суммы — `SHA256SUMS.txt` в релизе.
 
@@ -44,7 +46,7 @@
 
 <p><img src="docs/screenshots/orange-home.png" width="240" alt="Главная Neon Player, тема Orange"> <img src="docs/screenshots/files.png" width="240" alt="Файлы Neon Player"> <img src="docs/screenshots/deck-home.png" width="240" alt="Тема Deck"></p>
 
-Orange и список файлов сняты в 0.3.6, Deck — в ранней alpha.5. Это реальные предыдущие экраны, а не новые снимки 0.3.8; исправления этого выпуска относятся к поиску и метаданным.
+Orange и список файлов сняты в 0.3.6, Deck — в ранней alpha.5. Это реальные предыдущие экраны, а не новые снимки 0.7.6; исправления этого выпуска относятся к поиску и метаданным.
 
 ## Full, Lite и NeonTorr
 
