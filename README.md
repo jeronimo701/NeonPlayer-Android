@@ -10,6 +10,14 @@
 |---|---|---|
 | Android 9+ (см. ограничения) | 0.7.6 · debug APK | `app.neon.player` |
 
+
+## Скриншоты
+
+Neon Player для Android 0.7.6 на чистом эмуляторе Android 15.
+
+<img src="docs/screenshots/home-0.7.6.png" alt="NeonPlayer-Android 0.7.6 — главный экран" width="320">
+
+
 ## Что умеет
 
 **Файлы и сеть.** Локальные видео, SMB, FTP/SFTP, ссылки, плейлисты и внешний TorrServer.
@@ -42,12 +50,6 @@
 Сборки подписаны отладочным сертификатом. Для обновления поверх прежней установки подпись должна совпадать. Контрольные суммы — `SHA256SUMS.txt` в релизе.
 
 
-## Интерфейс
-
-<p><img src="docs/screenshots/orange-home.png" width="240" alt="Главная Neon Player, тема Orange"> <img src="docs/screenshots/files.png" width="240" alt="Файлы Neon Player"> <img src="docs/screenshots/deck-home.png" width="240" alt="Тема Deck"></p>
-
-Orange и список файлов сняты в 0.3.6, Deck — в ранней alpha.5. Это реальные предыдущие экраны, а не новые снимки 0.7.6; исправления этого выпуска относятся к поиску и метаданным.
-
 ## Full, Lite и NeonTorr
 
 | Версия | Для чего |
@@ -59,6 +61,9 @@ Orange и список файлов сняты в 0.3.6, Deck — в ранне�
 [Neon Player для Windows](https://github.com/jeronimo701/mpv-neon).
 
 ## Ограничения и проверка
+
+Автоматический возврат из внешнего TorrServe использует API Android 10. Для Android 9 этот сценарий требует отдельной проверки.
+
 
 **Совместимость:** APK декларирует Android 8.0+, но lint и просмотр кода обнаружили обращение к API выреза экрана, доступному с Android 9, без проверки версии. Для этих предоставленных APK выбирайте Android 9+; Android 8/8.1 не заявляются проверенными. Также есть замечания RestrictedApi к обработке клавиш AndroidX. Бинарные файлы автора в этой публикации не исправлялись и не пересобирались.
 
